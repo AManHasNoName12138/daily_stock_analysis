@@ -1,0 +1,647 @@
+{
+  "generator": {
+    "name": "Understand-Anything",
+    "version": "2.9.8",
+    "commit": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
+    "skill": "https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/skills/understand/SKILL.md"
+  },
+  "sourceRepository": "https://github.com/AManHasNoName12138/daily_stock_analysis",
+  "sourceCommit": "2ae6d7abfdaa64f18b06acf7d8f7a5aee1ab1aa5",
+  "outputLanguage": "zh",
+  "scope": {
+    "files": 1335,
+    "semanticBatches": 60,
+    "categories": {
+      "config": 58,
+      "docs": 109,
+      "infra": 11,
+      "code": 1135,
+      "markup": 6,
+      "script": 13,
+      "data": 3
+    },
+    "languages": {
+      "json": 20,
+      "markdown": 106,
+      "unknown": 4,
+      "config": 2,
+      "yaml": 43,
+      "txt": 3,
+      "python": 750,
+      "cff": 1,
+      "nsh": 1,
+      "javascript": 10,
+      "html": 2,
+      "astro": 4,
+      "typescript": 362,
+      "css": 4,
+      "jsonc": 1,
+      "dockerfile": 1,
+      "shell": 8,
+      "toml": 1,
+      "powershell": 5,
+      "csv": 3,
+      "j2": 4
+    },
+    "importMapEntries": 1335,
+    "importMapRelationships": 3270,
+    "explicitExclusions": [
+      "*.webp",
+      "*.psd",
+      "*.ai",
+      ".ua/"
+    ],
+    "excludedBinaryAssets": 5,
+    "skippedSymlinks": [
+      "CLAUDE.md -> AGENTS.md"
+    ]
+  },
+  "methodology": [
+    "文件枚举、分类、导入与结构提取使用官方 bundled 脚本，复用已完成结果。",
+    "中文文件语义复用已完成的逐批分析；其余说明结合源码文档、注释、测试断言和结构事实生成。原文契约可以保留英语引文，不能把结构概览理解为完整行为证明。",
+    "所有满足技能重要性条件的已提取函数与类进入图谱。Python 方法名以 bundled classes.methods 为依据，源码 AST 仅补充这些方法的范围及契约。",
+    "调用边按已提取 callGraph、源码范围和可识别符号建立。没有执行应用，也不代表完整运行时调用图。",
+    "导入映射中的一个自身聚合关系不生成 self-loop；其余解析到的内部导入须全部保留。",
+    "用技能合并器规范化节点、关系与 tested_by 方向，再作语义审查、官方 schema 和源码完整性校验。"
+  ],
+  "initialSummaryProvenance": {
+    "file:source-cases": 124,
+    "symbol:source-assertions": 6289,
+    "file:structure-overview": 110,
+    "symbol:source-operations": 3053,
+    "symbol:source-contract": 4897,
+    "file:source-overview": 51,
+    "symbol:structure-overview": 250,
+    "file:source-contract": 568,
+    "file:curated": 445,
+    "symbol:curated": 379,
+    "file:empty-file": 2,
+    "file:source-keys": 13,
+    "file:source-headings": 22
+  },
+  "parserLimitations": {
+    "filesWithoutSpecializedParser": [
+      ".dockerignore",
+      ".gitattributes",
+      ".github/CODEOWNERS",
+      ".github/requirements-ci.txt",
+      "CITATION.cff",
+      "apps/dsa-desktop/installer.nsh",
+      "apps/dsa-desktop/renderer/loading.html",
+      "apps/dsa-site/public/_headers",
+      "apps/dsa-site/public/robots.txt",
+      "apps/dsa-site/src/components/ApiExplorer.astro",
+      "apps/dsa-site/src/components/LandingPage.astro",
+      "apps/dsa-site/src/pages/en/index.astro",
+      "apps/dsa-site/src/pages/index.astro",
+      "apps/dsa-site/src/styles/landing.css",
+      "apps/dsa-site/src/styles/starlight-obsidian.css",
+      "apps/dsa-web/index.html",
+      "apps/dsa-web/src/App.css",
+      "apps/dsa-web/src/index.css",
+      "requirements.txt",
+      "scripts/build-all.ps1",
+      "scripts/build-backend.ps1",
+      "scripts/build-desktop.ps1",
+      "scripts/run-desktop.ps1",
+      "scripts/stock_index_seeds/index_registry.csv",
+      "scripts/stock_index_seeds/stock_list_jp.csv",
+      "scripts/stock_index_seeds/stock_list_kr.csv",
+      "scripts/verify-desktop-updater-artifacts.ps1",
+      "setup.cfg",
+      "templates/_macros.j2",
+      "templates/report_brief.j2",
+      "templates/report_markdown.j2",
+      "templates/report_wechat.j2"
+    ],
+    "fileNodeCoverage": "所有文件均有节点；无专用解析器的文件保留内容概览或源码阅读说明。",
+    "scriptSupplement": "读取 batch 48 的 shell/PowerShell 源码；已提取32个达标shell函数，另补3个PowerShell函数，较短辅助函数按技能门槛略过。"
+  },
+  "batchingWarnings": [
+    "7个较大的依赖社区被按文件名拆分到最多35文件的批次；不丢弃文件或导入关系。",
+    "高连接度节点的跨批导出符号邻居按技能上限裁剪至约50条；完整importMap保留，调用边不保证穷尽。"
+  ],
+  "limits": [
+    "静态分析不能穷尽动态加载、反射、框架注册和外部服务调用。",
+    "tested_by 是源码可识别的关联，不是运行覆盖率或本次测试通过记录。",
+    "不执行真实行情、模型、通知、交易或部署操作；本次检查针对图谱及学习资料。",
+    "图谱描述固定源码提交；源码变化后应更新图谱、指纹及讲解行号。"
+  ],
+  "assemblyReview": {
+    "fixedSectionOk": true,
+    "nodesRecovered": 0,
+    "edgesRestored": 3,
+    "crossBatchEdgesAdded": 0,
+    "typesRemapped": 0,
+    "complexityRemapped": 0,
+    "alreadyCoveredDroppedEdges": 1,
+    "inheritanceEdgesAdded": 14,
+    "fileSummariesImproved": 6,
+    "before": {
+      "nodes": 16205,
+      "edges": 47029
+    },
+    "after": {
+      "nodes": 16205,
+      "edges": 47046
+    },
+    "validation": {
+      "scannedFiles": 1335,
+      "coveredFiles": 1335,
+      "missingFiles": 0,
+      "extraFilePaths": 0,
+      "duplicateNodeIds": 0,
+      "duplicateEdgeTriples": 0,
+      "danglingEdges": 0,
+      "lineRangesChecked": 14870,
+      "invalidLineRanges": 0,
+      "nonexistentFilePaths": 0,
+      "idTypePathMismatches": 0,
+      "unknownNodeTypes": 0,
+      "unknownEdgeTypes": 0,
+      "unknownComplexityValues": 0,
+      "invalidWeights": 0,
+      "invalidDirections": 0,
+      "importMapEntries": 1335,
+      "importMapRelationships": 3270,
+      "nonSelfImportMapRelationships": 3269,
+      "coveredImportRelationships": 3269,
+      "missingNonSelfImportRelationships": 0,
+      "selfImportsSkipped": 1
+    },
+    "selfImportSkipped": {
+      "source": "api/v1/endpoints/__init__.py",
+      "target": "api/v1/endpoints/__init__.py",
+      "reason": "源码从本包导入路由子模块，扫描器将包名折叠到当前 __init__.py；合并器明确跳过自环，未补伪依赖。"
+    },
+    "restoredEdges": [
+      {
+        "source": "file:apps/dsa-web/src/components/layout/SidebarNav.tsx",
+        "target": "file:apps/dsa-web/src/stores/agentChatStore.ts",
+        "type": "depends_on",
+        "direction": "forward",
+        "weight": 0.8
+      },
+      {
+        "source": "document:.github/requirements-ci.txt",
+        "target": "document:requirements.txt",
+        "type": "depends_on",
+        "direction": "forward",
+        "weight": 0.6
+      },
+      {
+        "source": "document:apps/dsa-site/README.md",
+        "target": "file:apps/dsa-site/astro.config.mjs",
+        "type": "documents",
+        "direction": "forward",
+        "weight": 0.5
+      }
+    ],
+    "alreadyPresentCorrectedEdges": [
+      {
+        "source": "document:docs/CHANGELOG.md",
+        "target": "file:scripts/stock_index_seeds/index_registry.csv",
+        "type": "documents"
+      }
+    ],
+    "inheritanceEvidence": [
+      {
+        "source": "class:data_provider/akshare_fetcher.py:AkshareFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 405,
+        "verifiedImport": "from .base import BaseFetcher"
+      },
+      {
+        "source": "class:data_provider/alphavantage_fetcher.py:AlphaVantageFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 27,
+        "verifiedImport": "from .base import BaseFetcher"
+      },
+      {
+        "source": "class:data_provider/baostock_fetcher.py:BaostockFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 621,
+        "verifiedImport": "from .base import BaseFetcher"
+      },
+      {
+        "source": "class:data_provider/efinance_fetcher.py:EfinanceFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 269,
+        "verifiedImport": "from .base import BaseFetcher"
+      },
+      {
+        "source": "class:data_provider/finnhub_fetcher.py:FinnhubFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 27,
+        "verifiedImport": "from .base import BaseFetcher"
+      },
+      {
+        "source": "class:data_provider/futu_fetcher.py:FutuFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 180,
+        "verifiedImport": "from .base import BaseFetcher"
+      },
+      {
+        "source": "class:data_provider/longbridge_fetcher.py:LongbridgeFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 420,
+        "verifiedImport": "from .base import BaseFetcher"
+      },
+      {
+        "source": "class:data_provider/miaoxiang_fetcher.py:MiaoxiangFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 89,
+        "verifiedImport": "from .base import BaseFetcher"
+      },
+      {
+        "source": "class:data_provider/pytdx_fetcher.py:PytdxFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 154,
+        "verifiedImport": "from .base import BaseFetcher"
+      },
+      {
+        "source": "class:data_provider/tencent_fetcher.py:TencentFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 26,
+        "verifiedImport": "from .base import BaseFetcher"
+      },
+      {
+        "source": "class:data_provider/tickflow_fetcher.py:TickFlowFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 84,
+        "verifiedImport": "from .base import BaseFetcher"
+      },
+      {
+        "source": "class:data_provider/tickplus_fetcher.py:TickPlusFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 20,
+        "verifiedImport": "from .base import BaseFetcher"
+      },
+      {
+        "source": "class:data_provider/tushare_fetcher.py:TushareFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 339,
+        "verifiedImport": "from .base import BaseFetcher"
+      },
+      {
+        "source": "class:data_provider/yfinance_fetcher.py:YfinanceFetcher",
+        "target": "class:data_provider/base.py:BaseFetcher",
+        "declarationLine": 68,
+        "verifiedImport": "from .base import BaseFetcher"
+      }
+    ],
+    "summaryReviewEvidence": {
+      "main.py": [
+        {
+          "name": "run_full_analysis",
+          "lineRange": [
+            1066,
+            1563
+          ]
+        },
+        {
+          "name": "start_api_server",
+          "lineRange": [
+            1626,
+            1721
+          ]
+        },
+        {
+          "name": "start_bot_stream_clients",
+          "lineRange": [
+            1730,
+            1775
+          ]
+        },
+        {
+          "name": "main",
+          "lineRange": [
+            1892,
+            2434
+          ]
+        }
+      ],
+      "src/core/pipeline.py": [
+        {
+          "name": "__init__",
+          "lineRange": [
+            135,
+            140
+          ]
+        },
+        {
+          "name": "__init__",
+          "lineRange": [
+            413,
+            529
+          ]
+        },
+        {
+          "name": "analyze_stock",
+          "lineRange": [
+            633,
+            1269
+          ]
+        },
+        {
+          "name": "_analyze_with_agent",
+          "lineRange": [
+            1767,
+            2268
+          ]
+        },
+        {
+          "name": "process_single_stock",
+          "lineRange": [
+            3889,
+            4010
+          ]
+        },
+        {
+          "name": "run",
+          "lineRange": [
+            4033,
+            4268
+          ]
+        }
+      ],
+      "src/services/analysis_service.py": [
+        {
+          "name": "analyze_stock",
+          "lineRange": [
+            77,
+            187
+          ]
+        },
+        {
+          "name": "_build_analysis_response",
+          "lineRange": [
+            189,
+            295
+          ]
+        }
+      ],
+      "data_provider/base.py": [
+        {
+          "name": "get_daily_data",
+          "lineRange": [
+            491,
+            572
+          ]
+        },
+        {
+          "name": "get_daily_data",
+          "lineRange": [
+            1987,
+            2281
+          ]
+        },
+        {
+          "name": "_run_with_retry",
+          "lineRange": [
+            3719,
+            3753
+          ]
+        }
+      ],
+      "src/agent/factory.py": [
+        {
+          "name": "get_tool_registry",
+          "lineRange": [
+            381,
+            453
+          ]
+        },
+        {
+          "name": "get_skill_manager",
+          "lineRange": [
+            456,
+            495
+          ]
+        },
+        {
+          "name": "resolve_skill_prompt_state",
+          "lineRange": [
+            498,
+            553
+          ]
+        },
+        {
+          "name": "build_agent_executor",
+          "lineRange": [
+            556,
+            630
+          ]
+        },
+        {
+          "name": "build_agent_chat_executor",
+          "lineRange": [
+            633,
+            679
+          ]
+        },
+        {
+          "name": "_build_orchestrator",
+          "lineRange": [
+            682,
+            722
+          ]
+        }
+      ],
+      "src/analyzer.py": [
+        {
+          "name": "_get_generation_backend",
+          "lineRange": [
+            4042,
+            4050
+          ]
+        },
+        {
+          "name": "_call_litellm",
+          "lineRange": [
+            4052,
+            4182
+          ]
+        },
+        {
+          "name": "generate_text_with_metadata",
+          "lineRange": [
+            4591,
+            4679
+          ]
+        },
+        {
+          "name": "analyze",
+          "lineRange": [
+            4681,
+            5042
+          ]
+        },
+        {
+          "name": "_parse_response",
+          "lineRange": [
+            6189,
+            6295
+          ]
+        }
+      ]
+    },
+    "notes": [
+      "Fixed 区未发生 ID 或复杂度重写，仅 tested_by 按命名规则删除 1 条、补 1 条，并为 432 个生产节点标记 tested。数量合理，无大比例规范化异常。",
+      "SidebarNav.tsx:70 调用的是 agentChatStore.ts:209 通过 create(...) 导出的 useAgentChatStore 变量；未虚构函数节点，恢复为 SidebarNav 文件到 store 文件的 depends_on。原 imports 边已存在。",
+      "requirements.txt 实际为 document，astro.config.mjs 和 index_registry.csv 实际为 file。仅修正边引用，未重标节点。CHANGELOG 到 CSV 的正确 documents 边已经存在，因此不重复添加。",
+      "已核查 .github/requirements-ci.txt 的 -r ../requirements.txt、apps/dsa-site/README.md:25 的配置说明和 docs/CHANGELOG.md:321 的 CSV 路径。",
+      "1335 个扫描文件均有根节点。docker/Dockerfile 另有两个构建阶段节点，不是重复文件根。全部 14870 个 lineRange 已核对实际文件行数，均合法；边权和方向合法。",
+      "全部 3269 条非自指 importMap 关系已存在。此结论仅覆盖扫描器给出的静态映射，不代表运行时导入已穷尽；例如 main.py 与 analysis_service.py 函数体内的 pipeline 延迟导入未被该映射收录。",
+      "依据 data_provider/*.py 的真实 class(BaseFetcher) 声明和相对导入补 14 条 inherits，未向其他继承体系扩展。原图没有 inherits，说明提取器未普遍保留基类关系。",
+      "六个主链路摘要已对照实现改写为中文，明确分析服务委托流水线执行并格式化响应、模型调用经可配置生成后端；HTTP 默认原生传输另核对 src/llm/transport.py:get_transport_for_config，避免沿用旧 LiteLLM 模块注释。",
+      "其他符号摘要大量来自源码注释、测试标题/断言或结构模板，可能保留英文、截断或过时说明；没有逐一人工验证或重译 16205 个节点，范围有效不等于每个摘要均准确。",
+      "机械删除的 tested_by 是 data_provider/tw_institutional_fetcher.py 到 tests/tw_institutional_live_smoke.py。后者是手工联网漂移检查且无 test_ 前缀，合并器按名称视为非测试。保留机械处理结果并记录此覆盖局限；tested 标签不证明测试已执行或已通过。",
+      "机械新增 ReportMarkdownDrawer.tsx 到其 __tests__/ReportMarkdownDrawer.test.tsx 的 tested_by，端点存在，路径和回归测试内容吻合。",
+      "只修改 .ua 图谱及审查产物；未运行联网测试、未修改产品源码、未重新 merge、未提交。"
+    ]
+  },
+  "postReviewSupplements": {
+    "scriptNodes": 3,
+    "scriptEdges": 4,
+    "lazyPipelineDependencies": [
+      "main.py",
+      "src/services/analysis_service.py"
+    ]
+  },
+  "inlineValidation": {
+    "issues": [],
+    "warnings": [
+      "Node 'pipeline:.github/workflows/stale.yml' has no edges (orphan)",
+      "Node 'config:pyproject.toml' has no edges (orphan)",
+      "Node 'config:setup.cfg' has no edges (orphan)",
+      "Node 'config:.github/FUNDING.yml' has no edges (orphan)",
+      "Node 'config:.github/release.yml' has no edges (orphan)",
+      "Node 'document:.github/ISSUE_TEMPLATE/bug_report.md' has no edges (orphan)",
+      "Node 'config:.github/ISSUE_TEMPLATE/config.yml' has no edges (orphan)",
+      "Node 'document:.github/ISSUE_TEMPLATE/feature_request.md' has no edges (orphan)",
+      "Node 'document:docs/FXMACRODATA.md' has no edges (orphan)",
+      "Node 'document:docs/data-center-diagnostics.md' has no edges (orphan)",
+      "Node 'document:docs/data-source-stability.md' has no edges (orphan)",
+      "Node 'document:docs/portfolio-risk-exposure-dashboard.md' has no edges (orphan)",
+      "Node 'document:docs/screening-explanations.md' has no edges (orphan)",
+      "Node 'document:docs/settings-draft-protection.md' has no edges (orphan)",
+      "Node 'document:docs/stock-profile-api.md' has no edges (orphan)",
+      "Node 'document:docs/tickplus.md' has no edges (orphan)",
+      "Node 'document:docs/watchlist-next-action.md' has no edges (orphan)",
+      "Node 'config:tests/fixtures/agent_trajectory/negative_600519_technical.json' has no edges (orphan)",
+      "Node 'config:tests/fixtures/agent_trajectory/positive_600519_technical.json' has no edges (orphan)",
+      "Node 'config:tests/fixtures/agent_trajectory/retry_000001_core_data_strict.json' has no edges (orphan)",
+      "Node 'document:tests/fixtures/notification_reports/aggregate_report.md' has no edges (orphan)",
+      "Node 'document:tests/fixtures/notification_reports/market_review_report.md' has no edges (orphan)",
+      "Node 'document:tests/fixtures/notification_reports/single_stock_report.md' has no edges (orphan)",
+      "Node 'config:.claude-plugin/marketplace.json' has no edges (orphan)",
+      "Node 'file:.gitattributes' has no edges (orphan)",
+      "Node 'file:.github/CODEOWNERS' has no edges (orphan)",
+      "Node 'file:api/__init__.py' has no edges (orphan)",
+      "Node 'file:apps/dsa-desktop/installer.nsh' has no edges (orphan)",
+      "Node 'file:apps/dsa-desktop/scripts/afterPackMacos.js' has no edges (orphan)",
+      "Node 'file:apps/dsa-site/public/_headers' has no edges (orphan)",
+      "Node 'document:apps/dsa-site/public/robots.txt' has no edges (orphan)",
+      "Node 'file:apps/dsa-site/src/content.config.ts' has no edges (orphan)",
+      "Node 'document:apps/dsa-site/src/content/docs/404.mdx' has no edges (orphan)",
+      "Node 'document:apps/dsa-site/src/content/docs/docs/deployment/github-actions.mdx' has no edges (orphan)",
+      "Node 'document:apps/dsa-site/src/content/docs/docs/features/webui-and-agent.mdx' has no edges (orphan)",
+      "Node 'document:apps/dsa-site/src/content/docs/docs/getting-started/env-config.mdx' has no edges (orphan)",
+      "Node 'document:apps/dsa-site/src/content/docs/docs/reference/risk-and-disclaimer.mdx' has no edges (orphan)",
+      "Node 'document:apps/dsa-site/src/content/docs/en/docs/features/webui-and-agent.mdx' has no edges (orphan)",
+      "Node 'document:apps/dsa-site/src/content/docs/en/docs/getting-started/env-config.mdx' has no edges (orphan)",
+      "Node 'document:apps/dsa-site/src/content/docs/en/docs/reference/risk-and-disclaimer.mdx' has no edges (orphan)",
+      "Node 'config:apps/dsa-site/src/content/i18n/zh-CN.json' has no edges (orphan)",
+      "Node 'config:apps/dsa-site/src/data/daily_signals.json' has no edges (orphan)",
+      "Node 'config:apps/dsa-site/src/data/daily_signals.us.json' has no edges (orphan)",
+      "Node 'file:apps/dsa-site/src/pages/en/index.astro' has no edges (orphan)",
+      "Node 'file:apps/dsa-site/src/pages/index.astro' has no edges (orphan)",
+      "Node 'file:apps/dsa-site/src/styles/landing.css' has no edges (orphan)",
+      "Node 'file:apps/dsa-site/src/styles/starlight-obsidian.css' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/agent-tool-status.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/alerts-sources.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/data-center.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/history-date-ranges.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/portfolio-risk-exposure.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/report-markdown-tables.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/report-price-levels.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/screening-entry.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/screening-explanations.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/screening-language.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/taiwan-market-review.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/tickplus-settings.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/watchlist-next-action.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/e2e/fixtures/x6ai-settings.spec.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/eslint.config.js' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/playwright.fixture.config.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/src/components/report/index.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/src/hooks/useAuth.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/tailwind.config.js' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/tests/home-mobile-scroll-styles.test.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/tests/index.theme-bootstrap.test.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/tests/login-theme-tokens.test.ts' has no edges (orphan)",
+      "Node 'file:apps/dsa-web/vitest.config.ts' has no edges (orphan)",
+      "Node 'config:evals/agent_trajectory/golden_samples.json' has no edges (orphan)",
+      "Node 'config:plugin/.claude-plugin/plugin.json' has no edges (orphan)",
+      "Node 'config:plugin/.codex-plugin/plugin.json' has no edges (orphan)",
+      "Node 'file:scripts/e2e_test_feishu_app.py' has no edges (orphan)",
+      "Node 'file:scripts/pyinstaller_runtime_compat.py' has no edges (orphan)",
+      "Node 'file:src/patches/__init__.py' has no edges (orphan)",
+      "Node 'file:src/utils/__init__.py' has no edges (orphan)",
+      "Node 'file:templates/_macros.j2' has no edges (orphan)",
+      "Node 'file:templates/report_brief.j2' has no edges (orphan)",
+      "Node 'file:tests/__init__.py' has no edges (orphan)"
+    ],
+    "stats": {
+      "totalNodes": 16208,
+      "totalEdges": 47052,
+      "totalLayers": 10,
+      "tourSteps": 15,
+      "nodeTypes": {
+        "file": 1157,
+        "function": 13143,
+        "class": 1728,
+        "service": 5,
+        "pipeline": 8,
+        "config": 58,
+        "document": 109
+      },
+      "edgeTypes": {
+        "contains": 21121,
+        "imports": 3269,
+        "tested_by": 1368,
+        "calls": 12426,
+        "exports": 8163,
+        "deploys": 4,
+        "depends_on": 10,
+        "triggers": 14,
+        "documents": 612,
+        "configures": 48,
+        "related": 3,
+        "inherits": 14
+      }
+    }
+  },
+  "schemaValidation": {
+    "ok": true,
+    "schema": "Understand-Anything KnowledgeGraphSchema",
+    "issues": []
+  },
+  "finalSnapshot": {
+    "files": 1335,
+    "nodes": 16208,
+    "edges": 47052,
+    "layers": 10,
+    "tourSteps": 15,
+    "detailedLessons": 24,
+    "overviewOnlyLessons": 1311,
+    "lessonSections": 61
+  },
+  "artifactValidation": {
+    "ok": true,
+    "checker": ".ua/validate.py",
+    "report": ".ua/validation-report.json",
+    "errors": []
+  }
+}

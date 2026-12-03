@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "files": 1335,
+  "nodes": 16208,
+  "edges": 47052,
+  "layers": 10,
+  "tourSteps": 15,
+  "detailedLessons": 24,
+  "overviewOnlyLessons": 1311,
+  "nodeTypes": {
+    "file": 1157,
+    "function": 13143,
+    "class": 1728,
+    "service": 5,
+    "pipeline": 8,
+    "config": 58,
+    "document": 109
+  },
+  "edgeTypes": {
+    "contains": 21121,
+    "imports": 3269,
+    "tested_by": 1368,
+    "calls": 12426,
+    "exports": 8163,
+    "deploys": 4,
+    "depends_on": 10,
+    "triggers": 14,
+    "documents": 612,
+    "configures": 48,
+    "related": 3,
+    "inherits": 14
+  },
+  "errors": []
+}
