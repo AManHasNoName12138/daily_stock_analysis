@@ -12,6 +12,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
+| [开发者入门指南](../docs/UA_ONBOARDING.md) | 使用 onboard 技能整理的项目概览、架构分层、核心概念、15 步阅读路线、文件地图和复杂度热点 |
 | [knowledge-graph.json](knowledge-graph.json) | 文件、函数、类、关系、架构层和学习导览；可加载到 Understand-Anything dashboard |
 | [code-lessons.json](code-lessons.json) | 学习导览涉及文件的逐段讲解，以及其他文件的概览 |
 | [intermediate/scan-result.json](intermediate/scan-result.json) | 完整文件清单、分类、语言与确定性导入映射 |
